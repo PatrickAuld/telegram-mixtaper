@@ -10,7 +10,7 @@
     "oauth": "node get-oauth-tokens.js",
     "extract-links": "node extract-spotify-links.js",
     "deploy": "wrangler deploy",
-    "test": "wrangler dev --local --test"
+    "test": "node --test"
   },
   "keywords": [
     "telegram",

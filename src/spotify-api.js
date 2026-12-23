@@ -177,7 +177,7 @@ export class SpotifyAPI {
       }
 
       // Add tracks to the beginning of the playlist
-      const response = await fetch(`${this.baseURL}/playlists/${playlistId}/tracks`, {
+      const response = await fetch(`${this.baseURL}/playlists/${playlistId}/items`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -218,7 +218,7 @@ export class SpotifyAPI {
       }
 
       // Get playlist tracks (first 50 items)
-      const response = await fetch(`${this.baseURL}/playlists/${playlistId}/tracks?limit=50&fields=items(track(id))`, {
+      const response = await fetch(`${this.baseURL}/playlists/${playlistId}/items?limit=50&fields=items(item(id))`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
           'Content-Type': 'application/json'
@@ -233,8 +233,8 @@ export class SpotifyAPI {
       const data = await response.json();
       const existingTrackIds = new Set(
         data.items
-          .filter(item => item.track && item.track.id)
-          .map(item => item.track.id)
+          .filter(item => item.item && item.item.id)
+          .map(item => item.item.id)
       );
 
       // Return object indicating which tracks already exist
